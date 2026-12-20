@@ -76,7 +76,7 @@
 					"source": {
 						"type": "PostgreSqlV2Source",
 						"query": {
-							"value": "SELECT * FROM \r\n@{activity('Read All Info based on Table_Id').output.firstRow.source_table_name}",
+							"value": "SELECT * FROM \n@{activity('Read All Info based on Table_Id').output.firstRow.source_table_name}",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00"
