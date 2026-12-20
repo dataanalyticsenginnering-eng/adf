@@ -71,9 +71,6 @@
 			}
 		],
 		"parameters": {
-			"table_id": {
-				"type": "string"
-			},
 			"source_system": {
 				"type": "string"
 			}
