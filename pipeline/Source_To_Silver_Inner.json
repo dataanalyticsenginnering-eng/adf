@@ -125,11 +125,6 @@
 				]
 			}
 		],
-		"parameters": {
-			"table_id": {
-				"type": "int"
-			}
-		},
 		"variables": {
 			"Sys Date": {
 				"type": "String"
