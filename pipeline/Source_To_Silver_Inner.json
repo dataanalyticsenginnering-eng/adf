@@ -34,8 +34,6 @@
 			{
 				"name": "System Date",
 				"type": "SetVariable",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"secureOutput": false,
@@ -143,7 +141,58 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "https://adb-7405605841269678.18.azuredatabricks.net/editor/notebooks/3287049767456277?o=7405605841269678"
+					"notebookPath": "/Workspace/Users/dataanalyticsenginnering@gmail.com/adb/caresync-repo/Landing to Bronze.ipynb",
+					"baseParameters": {
+						"landing_timestamp": {
+							"value": "@variables('Sys Date')",
+							"type": "Expression"
+						},
+						"source_system": {
+							"value": "@activity('Read All Info based on Table_Id').output.firstRow.source_system",
+							"type": "Expression"
+						},
+						"table_name": {
+							"value": "@activity('Read All Info based on Table_Id').output.firstRow.bronze_table_name",
+							"type": "Expression"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "LS_AzureDatabricks",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "Bronze to Silver",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "Landing to Bronze",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Workspace/Users/dataanalyticsenginnering@gmail.com/adb/caresync-repo/Bronze to Silver.ipynb",
+					"baseParameters": {
+						"landing_timestamp": {
+							"value": "@variables('Sys Date')",
+							"type": "Expression"
+						},
+						"table_name": {
+							"value": "@activity('Read All Info based on Table_Id').output.firstRow.silver_table_name",
+							"type": "Expression"
+						}
+					}
 				},
 				"linkedServiceName": {
 					"referenceName": "LS_AzureDatabricks",
