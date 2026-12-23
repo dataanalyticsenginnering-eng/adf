@@ -185,6 +185,14 @@
 						"table_name": {
 							"value": "@activity('Read All Info based on Table_Id').output.firstRow.silver_table_name",
 							"type": "Expression"
+						},
+						"load_type": {
+							"value": "@{coalesce(activity('Read All Info based on Table_Id').output.firstRow,'')}",
+							"type": "Expression"
+						},
+						"merge_keys": {
+							"value": "@activity('Read All Info based on Table_Id').output.firstRow.merge_keys",
+							"type": "Expression"
 						}
 					}
 				},
