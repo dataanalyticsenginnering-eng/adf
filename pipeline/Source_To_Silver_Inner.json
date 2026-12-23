@@ -71,7 +71,7 @@
 					"source": {
 						"type": "PostgreSqlV2Source",
 						"query": {
-							"value": "SELECT * FROM public.\n@{activity('Read All Info based on Table_Id').output.firstRow.source_table_name} \n@{if(equals(activity('Read All Info based on Table_Id').output.firstRow.load_type,'FULL') ,'',\n  concat('where',activity('Read All Info based on Table_Id').output.firstRow.watermark_column,'>','''',\n  activity('Pick Watermark Column').output,'''')\n  )}",
+							"value": "SELECT * FROM public.\n@{activity('Read All Info based on Table_Id').output.firstRow.source_table_name} \n@{if(equals(activity('Read All Info based on Table_Id').output.firstRow.load_type,'FULL') ,'',\n  concat('where',activity('Read All Info based on Table_Id').output.firstRow.watermark_column,'>','''',\n  variables('Watermark_Value'),'''')\n  )}",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00"
@@ -262,8 +262,8 @@
 					},
 					"ifTrueActivities": [
 						{
-							"name": "Pick Watermark Column",
-							"type": "Script",
+							"name": "Check Watermark Column",
+							"type": "Lookup",
 							"dependsOn": [],
 							"policy": {
 								"timeout": "0.12:00:00",
@@ -273,21 +273,41 @@
 								"secureInput": false
 							},
 							"userProperties": [],
-							"linkedServiceName": {
-								"referenceName": "LS_AzureSqlDatabase",
-								"type": "LinkedServiceReference"
-							},
 							"typeProperties": {
-								"scripts": [
-									{
-										"type": "Query",
-										"text": {
-											"value": "select watermark_value\nfrom ctrl.watermark where table_id=@{pipeline().parameters.table_id}",
-											"type": "Expression"
-										}
-									}
-								],
-								"scriptBlockExecutionTimeout": "02:00:00"
+								"source": {
+									"type": "AzureSqlSource",
+									"sqlReaderQuery": "select watermark_value\nfrom ctrl.watermark where table_id=@{pipeline().parameters.table_id}",
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"dataset": {
+									"referenceName": "DS_AzureSqlTable",
+									"type": "DatasetReference"
+								}
+							}
+						},
+						{
+							"name": "Watermark_Value",
+							"type": "SetVariable",
+							"dependsOn": [
+								{
+									"activity": "Check Watermark Column",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "Watermark_Value",
+								"value": {
+									"value": "@activity('Check Watermark Column').output.firstRow.watermark_column",
+									"type": "Expression"
+								}
 							}
 						}
 					]
@@ -354,6 +374,9 @@
 		},
 		"variables": {
 			"Sys Date": {
+				"type": "String"
+			},
+			"Watermark_Value": {
 				"type": "String"
 			}
 		},
