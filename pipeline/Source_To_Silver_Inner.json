@@ -282,7 +282,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "select watermark_value\nfrom ctrl.watermark where table_id=@{activity('Read All Info based on Table_Id').output.firstRow.table_id}",
+											"value": "select watermark_value\nfrom ctrl.watermark where table_id=@{pipeline().parameters.table_id}",
 											"type": "Expression"
 										}
 									}
