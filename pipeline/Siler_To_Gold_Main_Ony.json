@@ -136,7 +136,7 @@
 							"userProperties": [],
 							"typeProperties": {
 								"notebookPath": {
-									"value": "/Workspace/Users/dataanalyticsenginnering@gmail.com/adb/caresync-repo/Gold/NB_@{item().table_name}.ipynb",
+									"value": "/Workspace/Users/dataanalyticsenginnering@gmail.com/adb/caresync-repo/Gold/NB_@{item().gold_table_name}.ipynb",
 									"type": "Expression"
 								}
 							},
