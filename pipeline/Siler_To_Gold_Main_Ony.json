@@ -34,8 +34,6 @@
 			{
 				"name": "Ingest Table one by one",
 				"type": "ForEach",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Read Source Tables List",
