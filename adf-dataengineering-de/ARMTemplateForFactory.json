@@ -346,7 +346,7 @@
 									"type": "Expression"
 								},
 								"file_format": {
-									"value": "@activity('Read All Info based on Table_Id').output.firstRow.source_file_format",
+									"value": "@{coalesce(activity('Read All Info based on Table_Id').output.firstRow.source_file_format,'')}",
 									"type": "Expression"
 								}
 							}
