@@ -138,24 +138,6 @@
 								"notebookPath": {
 									"value": "/Workspace/Users/dataanalyticsenginnering@gmail.com/adb/caresync-repo/Gold/NB_@{item().table_name}.ipynb",
 									"type": "Expression"
-								},
-								"baseParameters": {
-									"landing_timestamp": {
-										"value": "@variables('Sys Date')",
-										"type": "Expression"
-									},
-									"source_system": {
-										"value": "@activity('Read All Info based on Table_Id').output.firstRow.source_system",
-										"type": "Expression"
-									},
-									"table_name": {
-										"value": "@activity('Read All Info based on Table_Id').output.firstRow.bronze_table_name",
-										"type": "Expression"
-									},
-									"file_format": {
-										"value": "@activity('Read All Info based on Table_Id').output.firstRow.source_file_format",
-										"type": "Expression"
-									}
 								}
 							},
 							"linkedServiceName": {
