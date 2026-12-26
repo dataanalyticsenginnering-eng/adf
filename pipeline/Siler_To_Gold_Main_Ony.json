@@ -208,11 +208,6 @@
 				"type": "string"
 			}
 		},
-		"variables": {
-			"table_id": {
-				"type": "String"
-			}
-		},
 		"annotations": []
 	}
 }
