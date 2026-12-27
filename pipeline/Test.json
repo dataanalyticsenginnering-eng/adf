@@ -4,6 +4,7 @@
 		"activities": [
 			{
 				"name": "Copy data Neon DB to ADLS",
+				"description": "There is a change in Description in Test Pipeline",
 				"type": "Copy",
 				"dependsOn": [],
 				"policy": {
