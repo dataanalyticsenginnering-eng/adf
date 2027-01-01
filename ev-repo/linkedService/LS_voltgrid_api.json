@@ -1,0 +1,12 @@
+{
+	"name": "LS_voltgrid_api",
+	"properties": {
+		"annotations": [],
+		"type": "RestService",
+		"typeProperties": {
+			"url": "https://ev-project-navy-mu.vercel.app",
+			"enableServerCertificateValidation": true,
+			"authenticationType": "Anonymous"
+		}
+	}
+}
