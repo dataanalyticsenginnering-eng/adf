@@ -37,7 +37,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"method": "GET",
-					"url": "https://kv-ev-intelligence-dev.vault.azure.net/secrets/voltgrid-password/?api-version=7.0",
+					"url": "https://keyvaultde.vault.azure.net/secrets/voltgrid-username/f39b3f47fa0f4234aa6e91e710199948",
 					"authentication": {
 						"type": "MSI",
 						"resource": "https://vault.azure.net"
