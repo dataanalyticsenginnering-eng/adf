@@ -139,9 +139,6 @@
 								"value": "@concat('Token ',variables('v_token'))",
 								"type": "Expression"
 							}
-						},
-						"paginationRules": {
-							"supportRFC5988": "true"
 						}
 					},
 					"sink": {

@@ -19,7 +19,7 @@
 		"type": "RestResource",
 		"typeProperties": {
 			"relativeUrl": {
-				"value": "/api/db/payments/?page='@{dataset().p_page}'&page_size='@{dataset().p_page_size}'\r\n",
+				"value": "/api/db/payments/?page='@{dataset().p_page}'&page_size='@{dataset().p_page_size}'\n",
 				"type": "Expression"
 			}
 		},
